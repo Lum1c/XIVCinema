@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>14.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <Deterministic>true</Deterministic>
+    <DebugType>embedded</DebugType>
+    <PathMap>$(MSBuildProjectDirectory)=/_/XIVCinema</PathMap>
+    <Version>0.6.0</Version>
+    <AssemblyVersion>0.6.0.0</AssemblyVersion>
+    <FileVersion>0.6.0.0</FileVersion>
+    <DalamudHooks Condition="'$(DalamudHooks)' == ''">$(APPDATA)\XIVLauncherCN\addon\Hooks\dev</DalamudHooks>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Only Core + x64 loader. Don't import the WPF targets in a game process. -->
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4314.35" GeneratePathProperty="true" ExcludeAssets="all" PrivateAssets="all" />
+    <Reference Include="Microsoft.Web.WebView2.Core" HintPath="$(PkgMicrosoft_Web_WebView2)\lib_manual\netcoreapp3.0\Microsoft.Web.WebView2.Core.dll" Private="true" />
+    <None Include="$(PkgMicrosoft_Web_WebView2)\runtimes\win-x64\native\WebView2Loader.dll" Link="WebView2Loader.dll" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="XIVCinema.json" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Player\Player.js" LogicalName="XIVCinema.Player.js" />
+    <Reference Include="Dalamud" HintPath="$(DalamudHooks)\Dalamud.dll" Private="false" />
+    <Reference Include="FFXIVClientStructs" HintPath="$(DalamudHooks)\FFXIVClientStructs.dll" Private="false" />
+    <Reference Include="Dalamud.Bindings.ImGui" HintPath="$(DalamudHooks)\Dalamud.Bindings.ImGui.dll" Private="false" />
+    <Reference Include="Lumina" HintPath="$(DalamudHooks)\Lumina.dll" Private="false" />
+    <Reference Include="Lumina.Excel" HintPath="$(DalamudHooks)\Lumina.Excel.dll" Private="false" />
+    <Reference Include="Newtonsoft.Json" HintPath="$(DalamudHooks)\Newtonsoft.Json.dll" Private="false" />
+    <Reference Include="Serilog" HintPath="$(DalamudHooks)\Serilog.dll" Private="false" />
+    <Reference Include="TerraFX.Interop.Windows" HintPath="$(DalamudHooks)\TerraFX.Interop.Windows.dll" Private="false" />
+    <Reference Include="InteropGenerator.Runtime" HintPath="$(DalamudHooks)\InteropGenerator.Runtime.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="CheckDalamud" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(DalamudHooks)\Dalamud.dll')" Text="找不到 Dalamud API 15。请设置 -p:DalamudHooks=实际的 Hooks\dev 路径。" />
+  </Target>
+</Project>

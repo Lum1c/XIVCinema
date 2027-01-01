@@ -1,0 +1,4 @@
+# Keep the exact source bytes used by the source archive and SOURCE-SHA256.txt.
+* -text
+*.mp4 binary
+*.png binary
