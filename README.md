@@ -49,4 +49,4 @@ https://raw.githubusercontent.com/3033177220/XIVCinema/main/repo.json
 
 第三方插件，非官方产品。请遵守游戏与平台规则，了解账号及客户端稳定性风险。仅支持官方播放器允许播放的 B 站常规视频，不解锁会员或地区限制。游戏更新后请先确认兼容性。离线测试不等于实机多人联映验证。
 
-[GPL-3.0-only](LICENSE) · 代码来源包括 [PrismStage](https://github.com/SAD777A/PrismStage)，详见[第三方声明](Packaging/THIRD_PARTY_NOTICES.md)。
+[GPL-3.0-only](LICENSE) 
