@@ -22,7 +22,7 @@ ALL GPT，AI敏感者勿用，仅用于亲友一起看视频而已，以后会�
 在卫月 **设置 → 实验性功能 → 自定义插件仓库** 添加以下地址，启用并保存。刷新插件安装器，搜索 **XIVCinema**，安装并启用。
 
 ```text
-https://raw.githubusercontent.com/3033177220/XIVCinema/main/repo.json
+(https://github.com/Lum1c/XIVCinema/blob/main/repo.json)
 ```
 
 - **首次安装**：推荐订阅。每位一起看的队员都要安装，这不是 Penumbra 外观包。
